@@ -75,25 +75,8 @@ section[id]{scroll-margin-top:96px}
 </head>
 <body>
 
-<header style="padding:20px 0;position:sticky;top:0;z-index:5">
-<div class="wrap">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);border:1px solid #ECECE8;border-radius:999px;padding:8px 8px 8px 20px">
-<a href="index.html" aria-label="Sanse, inicio" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-<span style="width:30px;height:30px;border-radius:9px;background:#0B0B0C;display:inline-flex;align-items:center;justify-content:center"><img src="assets/logo-icon-white.png" alt="" style="height:18px;width:auto"></span>
-<span style="font-family:'Inter Tight',sans-serif;font-weight:700;font-size:19px;letter-spacing:-0.02em">Sanse</span>
-</a>
-<nav class="pillnav" aria-label="Principal">
-<a class="ni" href="index.html#productos">Productos</a>
-<a class="ni" href="cope.html" aria-current="page">COPe</a>
-<a class="ni" href="app.html">App</a>
-<a class="ni" href="prestamos.html">Préstamos</a>
-<a class="ni" href="index.html#transparencia">Transparencia</a>
-<a class="ni" href="dgp.html">Fondo DGP</a>
-</nav>
-<a class="btn btn-dark btn-sm" href="app.html">Abrir la app</a>
-</div>
-</div>
-</header>
+<div id="site-nav"></div>
+<script src="nav.js"></script>
 
 <section style="padding:100px 0 40px">
 <div class="wrap">
@@ -115,7 +98,7 @@ section[id]{scroll-margin-top:96px}
 <div class="card"><div class="k">COPe en circulación</div><div class="v" id="sSupply">—</div><div class="n">1 COPe = 1 peso</div></div>
 <div class="card"><div class="k">TRM en el oráculo</div><div class="v" id="sTrm">—</div><div class="n" id="sTrmAt">Se actualiza cada hora</div></div>
 <div class="card"><div class="k">Colchón del protocolo</div><div class="v" id="sSurplus">—</div><div class="n">COPe de reserva</div></div>
-<div class="card"><div class="k">Valor de 1 sCOPe</div><div class="v" id="sPrice">—</div><div class="n">COPe · ahorro en pesos</div></div>
+<div class="card"><div class="k">Ahorrado en sCOPe</div><div class="v" id="sPrice">—</div><div class="n">COPe · ahorro en pesos</div></div>
 </div>
 </div>
 </section>
@@ -241,7 +224,7 @@ async function loadPublic() {
     $('sSurplus').textContent = fmt(surplus, 18, 2);
     $('sTrm').textContent = fmt(trm, 8, 2);
     $('sTrmAt').textContent = 'Actualizada ' + new Date(Number(at) * 1000).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
-    $('sPrice').textContent = fmt(price, 18, 6);
+    $('sPrice').textContent = fmt(sAssets, 18, 0);
     $('liveAt').textContent = 'Última lectura: ' + new Date().toLocaleTimeString('es-CO');
   } catch (e) {
     $('liveAt').textContent = 'No se pudo leer la blockchain en este momento.';

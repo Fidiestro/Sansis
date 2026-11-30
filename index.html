@@ -39,51 +39,32 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <div style="font-family: Inter, sans-serif; color: #0B0B0C; background: #FAFAF8; min-height: 100vh;">
 
 <!-- NAV flotante tipo pill -->
-<header style="padding: 20px 0; position: sticky; top: 0; z-index: 5;">
-<div class="wrap">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border: 1px solid #ECECE8; border-radius: 999px; padding: 8px 8px 8px 20px;">
-<a href="index.html" aria-label="Sanse, inicio" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-<span style="width: 30px; height: 30px; border-radius: 9px; background: #0B0B0C; display: inline-flex; align-items: center; justify-content: center;"><img src="assets/logo-icon-white.png" alt="" style="height: 18px; width: auto;"></span>
-<span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em;">Sanse</span>
-</a>
-<nav class="pillnav" aria-label="Principal">
-<a class="ni" href="#productos">Productos <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></a>
-<a class="ni" href="#hoy">Socios</a>
-<a class="ni" href="#mercados">Mercados</a>
-<a class="ni" href="#transparencia">Transparencia</a>
-<a class="ni" href="cope.html">COPe</a>
-<a class="ni" href="dgp.html">Fondo DGP</a>
-<a class="ni" href="#comunidad">Comunidad <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></a>
-</nav>
-<div style="display: flex; gap: 6px; align-items: center;">
-<a href="login.html" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 500; font-size: 15px; padding: 0 20px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center;">Unirme a la whitelist</a>
-</div>
-</div>
-</div>
-</header>
+<div id="site-nav"></div>
+<script src="nav.js"></script>
 
 <!-- HERO -->
-<section style="padding: 120px 0 100px; text-align: center;">
+<section style="padding: 110px 0 90px; text-align: center;">
 <div class="wrap">
-<a href="https://x.com/sansecapital" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 14px; color: #3C3C40; margin-bottom: 36px;"><span style="background: #C9A84C; color: #0B0B0C; border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: 12px;">Beta</span>Construyendo en público →</a>
+<a href="app.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 14px; color: #3C3C40; margin-bottom: 36px;"><span style="background: #C9A84C; color: #0B0B0C; border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: 12px;">Nuevo</span>COPe, el peso digital, ya en red de prueba →</a>
 <h1 class="h1" style="font-family: 'Inter Tight', sans-serif; font-weight: 600; line-height: 0.98; letter-spacing: -0.05em; margin: 0 auto 28px; max-width: 900px;">Tus pesos,<br>on-chain.</h1>
-<p style="font-size: 20px; line-height: 1.5; color: #6B6B70; margin: 0 auto 40px; max-width: 560px;">Deposita en pesos y accede a protocolos DeFi verificables. Tu wallet se crea sola.</p>
+<p style="font-size: 20px; line-height: 1.5; color: #6B6B70; margin: 0 auto 40px; max-width: 600px;">Acuña COPe con USDC, ETH o BTC, ahorra en pesos con sCOPe e invierte en los préstamos de Sanse con VIPS. Todo verificable en la blockchain.</p>
 <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-<a href="login.html" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 0 28px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center;">Unirme a la whitelist</a>
-<a href="#transparencia" style="text-decoration: none; background: #FFFFFF; border: 1px solid #E2E2DD; color: #0B0B0C; font-weight: 500; font-size: 16px; padding: 0 28px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center;">Ver reservas</a>
+<a href="app.html" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 0 28px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center;">Ir a la app →</a>
+<a href="#comunidad" style="text-decoration: none; background: #FFFFFF; border: 1px solid #E2E2DD; color: #0B0B0C; font-weight: 500; font-size: 16px; padding: 0 28px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center;">Unirme a la whitelist</a>
 </div>
 </div>
 </section>
 
-<!-- CIFRAS -->
+<!-- CIFRAS (en vivo) -->
 <section>
 <div class="wrap">
 <div class="g4" style="border-top: 1px solid #E2E2DD; border-bottom: 1px solid #E2E2DD;">
-<div style="padding: 36px 8px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">$[TVL]</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Valor en el vault</div></div>
+<div style="padding: 36px 8px;"><div class="live" id="lvSupply" style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">—</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">COPe en circulación</div></div>
+<div style="padding: 36px 8px;"><div class="live" id="lvTvl" style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">—</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Colateral en las bóvedas (COP)</div></div>
+<div style="padding: 36px 8px;"><div class="live" id="lvLoans" style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">—</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Cartera vigente de Imperio (COPe)</div></div>
 <div style="padding: 36px 8px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">4 años</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Operando con socios</div></div>
-<div style="padding: 36px 8px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">2</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Redes · Arbitrum y BSC</div></div>
-<div style="padding: 36px 8px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.04em;">[N]/500</div><div style="font-size: 14px; color: #6B6B70; margin-top: 6px;">Beta testers en lista</div></div>
 </div>
+<p style="font-size: 13px; color: #6B6B70; margin: 12px 0 0;">Cifras leídas en vivo de los contratos en Arbitrum Sepolia (red de prueba).</p>
 </div>
 </section>
 
@@ -139,25 +120,21 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <!-- PRODUCTOS (bento) -->
 <section id="productos" style="padding: 120px 0 0;">
 <div class="wrap">
-<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 48px; max-width: 640px;">Un lugar para tus pesos y tus activos digitales.</h2>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 48px; max-width: 680px;">Un lugar para tus pesos y tus activos digitales.</h2>
 <div class="g2">
-<div style="background: #0B0B0C; color: #FFFFFF; border-radius: 28px; padding: 40px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between;">
+<div style="background: #0B0B0C; color: #FFFFFF; border-radius: 28px; padding: 40px; min-height: 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
 <div>
-<div style="font-size: 14px; color: #C9A84C; margin-bottom: 14px; font-weight: 500;">On-chain · Próximamente</div>
-<h3 style="font-family: 'Inter Tight', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 12px;">Vault Sanse</h3>
-<p style="color: #A9A9AE; font-size: 17px; line-height: 1.55; margin: 0; max-width: 380px;">Opera solo dentro de protocolos cripto, con wallet pública que cualquiera puede revisar.</p>
+<div style="font-size: 14px; color: #C9A84C; margin-bottom: 14px; font-weight: 500;">On-chain · Red de prueba</div>
+<h3 style="font-family: 'Inter Tight', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 12px;">COPe</h3>
+<p style="color: #A9A9AE; font-size: 17px; line-height: 1.55; margin: 0; max-width: 420px;">El peso colombiano digital: 1 COPe = 1 peso. Lo acuñas depositando USDC, ETH o BTC como respaldo. El USDC rinde en Aave y los intereses llegan al Colchón del protocolo.</p>
 </div>
-<a href="login.html" style="color: #FFFFFF; text-decoration: none; font-weight: 500;">Avísame cuando abra →</a>
+<div style="display: flex; gap: 18px; flex-wrap: wrap;"><a href="app.html#bovedas" style="color: #C9A84C; text-decoration: none; font-weight: 600;">Abrir bóvedas →</a><a href="cope.html" style="color: #FFFFFF; text-decoration: none; font-weight: 500;">Qué es COPe</a></div>
 </div>
-<div style="display: grid; gap: 16px;">
-<div style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 32px; display: flex; justify-content: space-between; align-items: end; gap: 16px;">
-<div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">En pesos</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">LP COP</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Ahorro en pesos con saldo en el dashboard y WhatsApp.</p></div>
-<a href="login.html" aria-label="Abrir LP COP" style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">→</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 32px; display: flex; justify-content: space-between; align-items: end; gap: 16px;">
-<div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">Liquidez</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">Fondo DGP</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Pools de liquidez con el precio de la acción publicado.</p></div>
-<a href="dgp.html" aria-label="Abrir Fondo DGP" style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">→</a>
-</div>
+<div class="g2" style="gap: 16px;">
+<a href="app.html#ahorro" style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-decoration: none; color: #0B0B0C;"><div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">Ahorro en pesos</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">sCOPe</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Guarda COPe y recibe parte de los intereses del protocolo. Retiras cuando quieras.</p></div><span style="font-weight: 500;">Abrir →</span></a>
+<a href="app.html#vips" style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-decoration: none; color: #0B0B0C;"><div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">Préstamos de Sanse</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">VIPS</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Invierte en los préstamos de Imperio. Gana más y responde primero ante pérdidas.</p></div><span style="font-weight: 500;">Abrir →</span></a>
+<a href="login.html" style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-decoration: none; color: #0B0B0C;"><div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">Socios</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">LP COP</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Ahorro en pesos con saldo en el dashboard y WhatsApp.</p></div><span style="font-weight: 500;">Abrir →</span></a>
+<a href="dgp.html" style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-decoration: none; color: #0B0B0C;"><div><div style="font-size: 14px; color: #6B6B70; margin-bottom: 10px;">Liquidez</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px;">Fondo DGP</h3><p style="color: #6B6B70; margin: 0; line-height: 1.5;">Pools de liquidez con el precio de la acción publicado.</p></div><span style="font-weight: 500;">Abrir →</span></a>
 </div>
 </div>
 </div>
@@ -167,29 +144,39 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <section id="mercados" style="padding: 120px 0 0;">
 <div class="wrap">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px;">
-<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; margin: 0;">Mercados <span style="font-size: 16px; vertical-align: middle; background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 6px 12px; font-weight: 500; letter-spacing: 0;">Próximamente</span></h2>
-<p style="color: #6B6B70; margin: 0; max-width: 360px; line-height: 1.55;">Los mercados se abren con la beta. Las tasas serán variables y leídas on-chain; no son promesas de rentabilidad.</p>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin: 0;">Mercados <span style="font-size: 16px; vertical-align: middle; background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 6px 12px; font-weight: 500; letter-spacing: 0;">Red de prueba</span></h2>
+<p style="color: #6B6B70; margin: 0; max-width: 380px; line-height: 1.55;">Puedes probarlos hoy sin dinero real. Las tasas son variables y se leen on-chain; no son promesas de rentabilidad.</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 24px; overflow: hidden;">
-<div class="mrow" style="padding: 16px 28px; font-size: 13px; color: #6B6B70; border-bottom: 1px solid #ECECE8;"><span>Protocolo</span><span>Red</span><span class="hm">Activo</span><span class="hm">Estado</span><span></span></div>
+<div class="mrow" style="padding: 16px 28px; font-size: 13px; color: #6B6B70; border-bottom: 1px solid #ECECE8;"><span>Mercado</span><span>Red</span><span class="hm">Activo</span><span class="hm">Estado</span><span></span></div>
 <div class="mrow" style="padding: 22px 28px; border-bottom: 1px solid #F2F2EF;">
-<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #0B0B0C; color: #C9A84C; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">S</span><span style="font-weight: 600;">Vault Sanse</span></div>
-<span>Arbitrum</span><span class="hm">USDC</span><span class="hm"><span style="background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">Próximamente</span></span>
-<span style="text-align: center; color: #6B6B70; font-size: 14px;">Pronto</span>
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2775CA; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">$</span><span style="font-weight: 600;">Bóveda USDC + Aave</span></div>
+<span>Arbitrum</span><span class="hm">USDC</span><span class="hm"><span style="background: #E8F3EC; color: #1F5E37; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">En prueba</span></span>
+<a href="app.html#bovedas" style="text-align: center; color: #0B0B0C; font-size: 14px; font-weight: 600; text-decoration: none;">Abrir →</a>
 </div>
 <div class="mrow" style="padding: 22px 28px; border-bottom: 1px solid #F2F2EF;">
-<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">A</span><span style="font-weight: 600;">Aave v3</span></div>
-<span>Arbitrum</span><span class="hm">USDC</span><span class="hm"><span style="background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">Próximamente</span></span>
-<span style="text-align: center; color: #6B6B70; font-size: 14px;">Pronto</span>
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #627EEA; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">Ξ</span><span style="font-weight: 600;">Bóveda ETH</span></div>
+<span>Arbitrum</span><span class="hm">ETH</span><span class="hm"><span style="background: #E8F3EC; color: #1F5E37; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">En prueba</span></span>
+<a href="app.html#bovedas" style="text-align: center; color: #0B0B0C; font-size: 14px; font-weight: 600; text-decoration: none;">Abrir →</a>
 </div>
 <div class="mrow" style="padding: 22px 28px; border-bottom: 1px solid #F2F2EF;">
-<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">V</span><span style="font-weight: 600;">Venus</span></div>
-<span>BSC</span><span class="hm">USDT</span><span class="hm"><span style="background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">Próximamente</span></span>
-<span style="text-align: center; color: #6B6B70; font-size: 14px;">Pronto</span>
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #F7931A; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">₿</span><span style="font-weight: 600;">Bóveda BTC</span></div>
+<span>Arbitrum</span><span class="hm">BTC</span><span class="hm"><span style="background: #E8F3EC; color: #1F5E37; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">En prueba</span></span>
+<a href="app.html#bovedas" style="text-align: center; color: #0B0B0C; font-size: 14px; font-weight: 600; text-decoration: none;">Abrir →</a>
+</div>
+<div class="mrow" style="padding: 22px 28px; border-bottom: 1px solid #F2F2EF;">
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #0B0B0C; color: #C9A84C; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">₱</span><span style="font-weight: 600;">Ahorro sCOPe</span></div>
+<span>Arbitrum</span><span class="hm">COPe</span><span class="hm"><span style="background: #E8F3EC; color: #1F5E37; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">En prueba</span></span>
+<a href="app.html#ahorro" style="text-align: center; color: #0B0B0C; font-size: 14px; font-weight: 600; text-decoration: none;">Abrir →</a>
+</div>
+<div class="mrow" style="padding: 22px 28px; border-bottom: 1px solid #F2F2EF;">
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #C9A84C; color: #0B0B0C; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">V</span><span style="font-weight: 600;">VIPS · Imperio</span></div>
+<span>Arbitrum</span><span class="hm">COPe</span><span class="hm"><span style="background: #E8F3EC; color: #1F5E37; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 500;">En prueba</span></span>
+<a href="app.html#vips" style="text-align: center; color: #0B0B0C; font-size: 14px; font-weight: 600; text-decoration: none;">Abrir →</a>
 </div>
 <div class="mrow" style="padding: 22px 28px; color: #6B6B70;">
-<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">O</span><span style="font-weight: 600;">Ondo</span></div>
-<span>Por definir</span><span class="hm">—</span><span class="hm">Próximamente</span><span style="text-align: center; font-size: 14px;">Pronto</span>
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 36px; height: 36px; border-radius: 999px; background: #F2F2EF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">V</span><span style="font-weight: 600;">Venus</span></div>
+<span>BSC</span><span class="hm">USDT</span><span class="hm">Próximamente</span><span style="text-align: center; font-size: 14px;">Pronto</span>
 </div>
 </div>
 </div>
@@ -199,17 +186,20 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <section id="transparencia" style="padding: 120px 0 0;">
 <div class="wrap">
 <div style="background: #FFFFFF; border: 1px solid #ECECE8; border-radius: 32px; padding: 56px; display: grid; gap: 40px;">
-<div style="max-width: 640px;">
-<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 16px;">No nos creas. Verifícalo. <span style="font-size: 16px; vertical-align: middle; background: #F6F0DE; color: #6E5A1F; border-radius: 999px; padding: 6px 12px; font-weight: 500; letter-spacing: 0;">Próximamente</span></h2>
-<p style="font-size: 18px; color: #6B6B70; line-height: 1.55; margin: 0;">Cuando abra el vault, sus wallets serán públicas. Cualquiera puede revisar dónde está cada peso, en tiempo real.</p>
+<div style="max-width: 680px;">
+<h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 16px;">No nos creas. Verifícalo.</h2>
+<p style="font-size: 18px; color: #6B6B70; line-height: 1.55; margin: 0;">Cada COPe, cada bóveda y cada préstamo de Imperio está en contratos públicos. Cualquiera puede revisarlos en tiempo real, sin pedirnos permiso.</p>
 </div>
 <div class="g4" style="border-top: 1px solid #ECECE8;">
-<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Vault</div><div style="font-weight: 600; font-family: ui-monospace, monospace;">0x[VAULT]</div></div>
-<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Red</div><div style="font-weight: 600;">Arbitrum One</div></div>
-<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Protocolo</div><div style="font-weight: 600;">Aave v3</div></div>
-<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Saldo</div><div style="font-weight: 600;">[SALDO] USDC</div></div>
+<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">TRM del oráculo</div><div class="live" id="lvTrm" style="font-weight: 600;">—</div></div>
+<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Colchón del protocolo</div><div class="live" id="lvSurplus" style="font-weight: 600;">—</div></div>
+<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Préstamos vigentes</div><div class="live" id="lvLoanN" style="font-weight: 600;">—</div></div>
+<div style="padding: 24px 8px 0;"><div style="font-size: 13px; color: #6B6B70; margin-bottom: 8px;">Red</div><div class="live" id="lvNet" style="font-weight: 600;">Arbitrum · prueba</div></div>
 </div>
-<span style="justify-self: start; background: #F2F2EF; color: #6B6B70; font-weight: 500; padding: 0 24px; min-height: 48px; border-radius: 999px; display: inline-flex; align-items: center;">Arbiscan · disponible al lanzar</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<a href="app.html#prestamos" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 500; font-size: 15px; padding: 0 22px; min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center;">Ver préstamos de Imperio</a>
+<a href="app.html#cope" style="text-decoration: none; background: #FFFFFF; border: 1px solid #E2E2DD; color: #0B0B0C; font-weight: 500; font-size: 15px; padding: 0 22px; min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center;">Ver contratos</a>
+</div>
 </div>
 </div>
 </section>
@@ -219,9 +209,9 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <div class="wrap">
 <h2 style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; margin: 0 0 48px;">Tres pasos.</h2>
 <div class="g3">
-<div style="padding-top: 24px; border-top: 1px solid #0B0B0C;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">01</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Regístrate</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">Tu wallet se crea al abrir la cuenta.</p></div>
-<div style="padding-top: 24px; border-top: 1px solid #E2E2DD;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">02</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Deposita en pesos</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">Por Bre-B. Sanse hace la conversión.</p></div>
-<div style="padding-top: 24px; border-top: 1px solid #E2E2DD;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">03</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Elige un mercado</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">Con su riesgo explicado antes de entrar.</p></div>
+<div style="padding-top: 24px; border-top: 1px solid #0B0B0C;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">01</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Conecta tu wallet</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">MetaMask o Rabby. Pronto, una wallet que se crea sola.</p></div>
+<div style="padding-top: 24px; border-top: 1px solid #E2E2DD;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">02</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Acuña COPe</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">Con USDC, ETH o BTC de respaldo. Pronto, en pesos por Bre-B.</p></div>
+<div style="padding-top: 24px; border-top: 1px solid #E2E2DD;"><div style="color: #6B6B70; font-size: 14px; margin-bottom: 20px;">03</div><h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px;">Ahorra o invierte</h3><p style="color: #6B6B70; line-height: 1.55; margin: 0;">En sCOPe o en VIPS, con el riesgo explicado antes de entrar.</p></div>
 </div>
 </div>
 </section>
@@ -247,7 +237,7 @@ a{color:#0B0B0C}a:hover{color:#6B6B70}
 <div class="wrap">
 <div class="gf">
 <div><div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 10px;">Sanse</div><p style="color: #6B6B70; font-size: 14px; line-height: 1.55; margin: 0; max-width: 260px;">Ahorro e inversión en pesos, con acceso a DeFi. Hecho en Colombia.</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><div style="font-weight: 600;">Productos</div><a href="#productos" style="color: #6B6B70; text-decoration: none;">Vault Sanse</a><a href="#productos" style="color: #6B6B70; text-decoration: none;">LP COP</a><a href="dgp.html" style="color: #6B6B70; text-decoration: none;">Fondo DGP</a><a href="cope.html" style="color: #6B6B70; text-decoration: none;">COPe (prueba)</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><div style="font-weight: 600;">Productos</div><a href="app.html" style="color: #6B6B70; text-decoration: none;">App</a><a href="cope.html" style="color: #6B6B70; text-decoration: none;">COPe</a><a href="app.html#ahorro" style="color: #6B6B70; text-decoration: none;">sCOPe</a><a href="app.html#vips" style="color: #6B6B70; text-decoration: none;">VIPS</a><a href="app.html#prestamos" style="color: #6B6B70; text-decoration: none;">Préstamos de Imperio</a><a href="dgp.html" style="color: #6B6B70; text-decoration: none;">Fondo DGP</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><div style="font-weight: 600;">Comunidad</div><a href="https://x.com/sansecapital" style="color: #6B6B70; text-decoration: none;">X</a><a href="https://www.instagram.com/sansecapital" style="color: #6B6B70; text-decoration: none;">Instagram</a><a href="https://wa.me/573194552890" style="color: #6B6B70; text-decoration: none;">WhatsApp</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><div style="font-weight: 600;">Legal</div><a href="terminos.html" style="color: #6B6B70; text-decoration: none;">Términos</a><a href="terminos.html" style="color: #6B6B70; text-decoration: none;">Aviso de riesgo</a><a href="login.html" style="color: #6B6B70; text-decoration: none;">Iniciar sesión</a></div>
 </div>
@@ -265,6 +255,38 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){b.textContent='Correo inválido
 b.disabled=true;b.textContent='Enviando…';
 try{await fetch(WHITELIST_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({email,origen:'landing'})});f.reset();b.textContent='¡Estás en la lista!'}
 catch(_){b.disabled=false;b.textContent='Intenta de nuevo'}})}
+</script>
+<script src="assets/ethers-6.13.4.umd.min.js" defer></script>
+<script defer>
+window.addEventListener('load', async () => {
+  if (!window.ethers) return;
+  const { ethers } = window;
+  const ro = new ethers.JsonRpcProvider('https://sepolia-rollup.arbitrum.io/rpc', 421614, { staticNetwork: true });
+  const C = (a, abi) => new ethers.Contract(a, abi, ro);
+  const fmt = (v, dec = 18, d = 0) => Number(ethers.formatUnits(v, dec)).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const short = (v) => { const n = Number(ethers.formatEther(v)); return n >= 1e6 ? (n / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' M' : fmt(v); };
+  const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  const ERC = ['function totalSupply() view returns (uint256)', 'function balanceOf(address) view returns (uint256)'];
+  try {
+    const [supply, surplus, [trm]] = await Promise.all([C('0xB44aF4E3023C59c1B48cD5f8bD397a7d48169395', ERC).totalSupply(), C('0xA5BA09daB54E22E87BAD5509fAcb4f887d248dDB', ['function surplus() view returns (uint256)']).surplus(), C('0xf963fe3219ED50e0ec15706d11C35f8aC2a84C22', ['function copPerUsd() view returns (uint256,uint256)']).copPerUsd()]);
+    set('lvSupply', short(supply)); set('lvSurplus', fmt(surplus) + ' COPe'); set('lvTrm', '$' + fmt(trm, 8, 2));
+    const V = [['0x2cE10b3064a6041E5a1DFa47e7aC39Cd2A21C16B', '0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d', 6, 1], ['0x6880B82BdC2E4BC5992fA55e76A3d23b829d242c', '0x0AD76441E27d0f8532Dda492aa85B290b65A1e97', 18], ['0x60974175b32EBb52215e1383a77A084D4Ac3117E', '0xC6B902730BF1Af9c8b50f041fbFaaC9E9ea97148', 8], ['0xadd8d6AFA1C371916F8a26B6FF1421b432D4fdD4', '0x08ad899e5298e705709337c380565DdB50cf2ce2', 6, 0, 1], ['0x5492082C1eFa10598b27F1E0C962C22932fdF975', '0x654afcA5BA1456829A39Bbd897d7b81F44D2Ac60', 18], ['0x1486b7E559D85F98818AEa0931432023f999e61f', '0xc67d8e43231a38A040D90211CEC3D9844CB6d8e2', 8]];
+    let tvl = 0n;
+    for (const [v, t, dec, aave, fixed] of V) {
+      const bal = aave ? await C(v, ['function totalAssets() view returns (uint256)']).totalAssets().catch(() => 0n) : await C(t, ERC).balanceOf(v).catch(() => 0n);
+      const price = fixed ? trm * 10n ** 10n : await C(v, ['function priceCop() view returns (uint256)']).priceCop().catch(() => 0n);
+      tvl += bal * price / 10n ** BigInt(dec);
+    }
+    set('lvTvl', '$' + short(tvl));
+    const L = ['function loanCount() view returns (uint256)', 'function loans(uint256) view returns (bytes32,uint8,uint8,uint256,uint256,uint256,uint16,uint32,uint32)'];
+    let out = 0n, n = 0;
+    for (const a of ['0x977C4D92f9BA63320ceE1C5A212C671bd094e4A2', '0x3B21796743B3154c1882eF918419de03F9A6cDbD']) {
+      const c = C(a, L); const k = Number(await c.loanCount());
+      for (let i = 0; i < k; i++) { const l = await c.loans(i); if (Number(l[2]) <= 1) { out += l[4]; n++; } }
+    }
+    set('lvLoans', short(out)); set('lvLoanN', n + (n === 1 ? ' préstamo' : ' préstamos'));
+  } catch (e) { /* si falla la red, quedan los guiones */ }
+});
 </script>
 </body>
 </html>

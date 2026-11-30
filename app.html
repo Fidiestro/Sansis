@@ -136,11 +136,35 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 80px}
 .list{margin:0;padding:0;list-style:none}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
 .list li:first-child{border-top:0}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mute)}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+.mix{display:flex;height:10px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.fseg{display:inline-grid;grid-auto-flow:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.fseg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+.fseg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.fseg button span{opacity:.6;margin-left:4px;font-weight:500}
+.lt th.l,.lt td.l{text-align:left}
+.lt td:first-child{white-space:normal}
+.code{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500}
+.sub2{display:block;font-size:12px;color:var(--mute)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.Activo{background:#E8F0FD;color:#2F6FDB}.st.Mora{background:var(--warnbg);color:var(--warn)}.st.Pagado{background:var(--okbg);color:var(--ok)}.st.Perdido{background:var(--badbg);color:var(--bad)}
+.prog{width:110px;display:inline-block;vertical-align:middle}.prog .bar{margin:0}.prog small{display:block;font-size:11.5px;color:var(--mute);text-align:right;margin-top:3px}
+.late{color:var(--bad);font-weight:600}
+.ct{width:100%;border-collapse:collapse;font-size:13.5px}
+.ct td{padding:11px 0;border-top:1px solid var(--line)}
+.ct td:first-child{font-weight:500;padding-right:16px}
+.ct a{font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.steps4 .card h3{font-family:'Inter Tight',sans-serif;font-size:17px;letter-spacing:-0.015em;margin:6px 0 6px}
+.steps4 .card p{margin:0;color:var(--mute);font-size:13px}
 .foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:12px}
 
-@media (max-width:980px){
+@media (max-width:980px){.g5{grid-template-columns:1fr 1fr}.lt .hm{display:none}
 .tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:var(--card);border-top:1px solid var(--line);padding:8px;justify-content:space-around;z-index:30}
-.tab{flex:1;padding:10px 4px;font-size:13px}
+.tab{flex:1;padding:10px 2px;font-size:12px}
 main{padding-bottom:110px}
 .split,.g4,.g3{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}
 .brand span,.net span.t{display:none}
@@ -148,19 +172,21 @@ main{padding-bottom:110px}
 .toasts{bottom:80px;left:16px;right:16px;max-width:none}
 }
 @media (max-width:980px){#vOps{order:-1}}
-@media (max-width:560px){.vt td,.vt th{padding-left:6px;padding-right:6px}.vt .hs{display:none}.strip{gap:14px 20px;padding:12px 16px}.strip div{min-width:0;flex:1 1 40%}.h h1{font-size:24px}.asset span{display:none}.g4,.g3,.g2{grid-template-columns:1fr}.top .in{padding:10px 16px;gap:10px}main{padding:20px 16px 110px}.v{font-size:22px}}
+@media (max-width:560px){.lt .hs{display:none}.prog{width:80px}.vt td,.vt th{padding-left:6px;padding-right:6px}.vt .hs{display:none}.strip{gap:14px 20px;padding:12px 16px}.strip div{min-width:0;flex:1 1 40%}.h h1{font-size:24px}.asset span{display:none}.g4,.g3,.g2{grid-template-columns:1fr}.top .in{padding:10px 16px;gap:10px}main{padding:20px 16px 110px}.v{font-size:22px}}
 </style>
 </head>
 <body>
 
 <header class="top">
 <div class="in">
-<a class="brand" href="index.html"><span class="ic"><img src="assets/logo-icon-white.png" alt=""></span><b>Sanse</b><span>App COPe</span></a>
+<a class="brand" href="index.html" title="Volver a sansecapital.com"><span class="ic"><img src="assets/logo-icon-white.png" alt=""></span><b>Sanse</b><span>App</span></a>
 <nav class="tabs" role="tablist" aria-label="Secciones">
 <button class="tab" role="tab" data-v="resumen" aria-selected="true">Resumen</button>
 <button class="tab" role="tab" data-v="bovedas" aria-selected="false">Bóvedas</button>
 <button class="tab" role="tab" data-v="ahorro" aria-selected="false">Ahorro</button>
 <button class="tab" role="tab" data-v="vips" aria-selected="false">VIPS</button>
+<button class="tab" role="tab" data-v="prestamos" aria-selected="false">Préstamos</button>
+<button class="tab" role="tab" data-v="cope" aria-selected="false">COPe</button>
 </nav>
 <div class="sp"></div>
 <span class="net" id="net"><i class="dot off" id="netDot"></i><span class="t" id="netTxt">Arbitrum Sepolia · prueba</span></span>
@@ -177,7 +203,7 @@ main{padding-bottom:110px}
 <div><span class="k">COPe en circulación</span><b id="pSupply"><i class="sk"></i></b></div>
 <div><span class="k">TRM del oráculo</span><b id="pTrm"><i class="sk"></i></b></div>
 <div><span class="k">Colchón</span><b id="pSurplus"><i class="sk"></i></b></div>
-<div><span class="k">Valor de 1 sCOPe</span><b id="pScope"><i class="sk"></i></b></div>
+<div><span class="k">Ahorrado en sCOPe</span><b id="pScope"><i class="sk"></i></b></div>
 <div><span class="k">Precio VIPS</span><b id="pVips"><i class="sk"></i></b></div>
 </div>
 
@@ -244,7 +270,7 @@ main{padding-bottom:110px}
 <div class="split">
 <div class="grid g2">
 <div class="card"><div class="k">Tu ahorro</div><div class="v" id="aMine">—</div><div class="n" id="aShares">—</div></div>
-<div class="card"><div class="k">Valor de 1 sCOPe</div><div class="v" id="aPrice">—</div><div class="n">Sube cuando llegan intereses (se reparten en 7 días)</div></div>
+<div class="card"><div class="k">Tu parte del ahorro</div><div class="v" id="aPrice">—</div><div class="n">Tu ahorro crece cuando llegan intereses (se reparten en 7 días)</div></div>
 <div class="card"><div class="k">Total ahorrado en sCOPe</div><div class="v" id="aTvl">—</div><div class="n">COPe</div></div>
 <div class="card"><div class="k">Intereses por repartir</div><div class="v" id="aVest">—</div><div class="n">COPe que se van liberando</div></div>
 </div>
@@ -297,6 +323,46 @@ main{padding-bottom:110px}
 </section>
 
 </div>
+
+<!-- PRÉSTAMOS (público) -->
+<section class="view" id="v-prestamos">
+<div class="h"><div><h1>Préstamos de Imperio</h1><p>Los préstamos de Sanse que respaldan a VIPS, leídos directo de la blockchain. Cada préstamo aparece con un código interno, nunca con nombres ni documentos.</p></div><span class="k" id="lAt"></span></div>
+<div class="grid g5">
+<div class="card"><div class="k">Cartera vigente</div><div class="v" id="kOut"><i class="sk"></i></div><div class="n">COPe por cobrar</div></div>
+<div class="card"><div class="k">Préstamos vigentes</div><div class="v" id="kAct"><i class="sk"></i></div><div class="n" id="kActN">—</div></div>
+<div class="card"><div class="k">En mora</div><div class="v" id="kLate"><i class="sk"></i></div><div class="n" id="kLateN">—</div></div>
+<div class="card"><div class="k">Pagados</div><div class="v" id="kPaid"><i class="sk"></i></div><div class="n" id="kPaidN">—</div></div>
+<div class="card"><div class="k">Intereses cobrados</div><div class="v" id="kInt"><i class="sk"></i></div><div class="n" id="kLost">—</div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="k">Composición de lo desembolsado</div><div class="bar mix" id="mix"></div><div class="legend" id="mixLeg"></div></div>
+<div class="toolbar">
+<div class="fseg" role="tablist" id="lFilter"><button data-f="vigentes" aria-selected="true">Vigentes <span id="cV">0</span></button><button data-f="pagados" aria-selected="false">Pagados <span id="cP">0</span></button><button data-f="todos" aria-selected="false">Todos <span id="cT">0</span></button></div>
+<a class="btn btn-line btn-sm" href="#vips" data-go="vips">Invertir en VIPS</a>
+</div>
+<div class="card"><div class="tw">
+<table class="vt lt" id="lTbl"><thead><tr><th class="l">Préstamo</th><th class="l">Estado</th><th class="hs">Desembolsado</th><th>Pendiente</th><th class="hm">Intereses</th><th class="hm">Tasa E.A.</th><th class="hm">Vence</th><th class="hs">Avance</th></tr></thead>
+<tbody><tr><td colspan="8" style="text-align:center;color:var(--mute);padding:28px">Cargando préstamos…</td></tr></tbody></table>
+</div></div>
+<p class="hint">Activo = al día · Mora = con pagos atrasados · Pagado = capital devuelto completo · Perdido = castigado; la pérdida se reparte 70% Sanse y 30% VIPS. Las tasas respetan el tope de usura de cada modalidad.</p>
+</section>
+
+<!-- COPe (público) -->
+<section class="view" id="v-cope">
+<div class="h"><div><h1>COPe</h1><p>El peso colombiano digital: 1 COPe = 1 peso, respaldado con más valor del que representa.</p></div><a class="btn btn-line btn-sm" href="cope.html">Qué es COPe</a></div>
+<div class="grid g4">
+<div class="card"><div class="k">COPe en circulación</div><div class="v" id="cSupply"><i class="sk"></i></div><div class="n">Todo emitido por el Sanse Hub</div></div>
+<div class="card"><div class="k">TRM del oráculo</div><div class="v" id="cTrm"><i class="sk"></i></div><div class="n" id="cTrmAt">—</div></div>
+<div class="card"><div class="k">Colchón del protocolo</div><div class="v" id="cSurplus"><i class="sk"></i></div><div class="n">Reserva que paga a sCOPe</div></div>
+<div class="card"><div class="k">Colateral en bóvedas</div><div class="v" id="cTvl"><i class="sk"></i></div><div class="n">Valor en pesos</div></div>
+</div>
+<div class="grid g4 steps4" style="margin-top:14px">
+<div class="card"><div class="k">1 · Bóvedas</div><h3>Acuñas con USDC, ETH o BTC</h3><p>Depositas más valor del que acuñas. Si el respaldo baja del límite, se liquida lo necesario para volver al mínimo.</p></div>
+<div class="card"><div class="k">2 · Sanse Hub</div><h3>Un emisor con topes</h3><p>Cada bóveda y módulo tiene tope y tasa. Los intereses llegan al Colchón.</p></div>
+<div class="card"><div class="k">3 · sCOPe</div><h3>Ahorro en pesos</h3><p>Parte del Colchón se reparte a quienes ahorran. Rendimiento variable.</p></div>
+<div class="card"><div class="k">4 · Imperio y VIPS</div><h3>Préstamos reales</h3><p>VIPS invierte en los préstamos de Sanse: gana más y responde primero ante pérdidas.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Contratos</h2><p class="sub">Todo es público y verificable en Arbiscan.</p><table class="ct" id="cContracts"></table></div>
+</section>
 </main>
 
 <footer class="foot">COPe está en fase de prueba en Arbitrum Sepolia: los tokens no tienen valor y los contratos aún no han sido auditados. Nada en esta página es una oferta de inversión. <a href="cope.html">Qué es COPe</a> · <a href="prestamos.html">Préstamos de Imperio</a> · <a href="cope.html#contratos">Contratos</a> · <a href="terminos.html">Términos</a></footer>
@@ -386,22 +452,34 @@ async function loadPublic() {
     $('pSupply').textContent = fmt(supply);
     $('pTrm').textContent = '$' + fmt(trm, 8, 2);
     $('pSurplus').textContent = fmt(surplus, 18, 0) + ' COPe';
-    $('pScope').textContent = fmt(P.scopePrice, 18, 6);
+    $('pScope').textContent = fmt(sAssets) + ' COPe';
     $('pVips').textContent = fmt(vp, 18, 4);
   } catch (e) { /* se reintenta en el próximo ciclo */ }
 }
 loadPublic(); setInterval(loadPublic, 60000);
 
 // ---------- Navegación ----------
+const PUBLIC = ['prestamos', 'cope'];
+function syncGate() {
+  const v = (document.querySelector('.tab[aria-selected="true"]') || {}).dataset?.v || 'resumen';
+  const pub = PUBLIC.includes(v);
+  $('connectCard').hidden = pub || !!(me && S.okNet);
+  $('appUi').hidden = pub ? true : !(me && S.okNet);
+  if (pub) { document.querySelectorAll('#appUi .view').forEach((x) => x.classList.remove('on')); }
+  if (v === 'prestamos') loadLoans();
+  if (v === 'cope') loadCope();
+}
 function show(v) {
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.v === v)));
   document.querySelectorAll('.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo({ top: 0 });
+  syncGate();
 }
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (document.querySelector('.tab[data-v="' + h + '"]')) show(h); });
 document.querySelectorAll('.tab').forEach((t) => { t.onclick = () => show(t.dataset.v); });
 const startView = (location.hash || '').slice(1);
-if (['resumen', 'bovedas', 'ahorro', 'vips'].includes(startView)) show(startView);
+// se llama más abajo, cuando todo está definido
 function segs(id, onChange) {
   const el = $(id);
   el.querySelectorAll('button').forEach((b) => { b.type = 'button'; b.onclick = () => { el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); onChange(b.dataset.a); }; });
@@ -425,8 +503,8 @@ async function refreshAccount() {
   $('walletBtn').textContent = me ? me.slice(0, 6) + '…' + me.slice(-4) : 'Conectar wallet';
   $('netDot').className = 'dot ' + (!me ? 'off' : ok ? '' : 'bad');
   $('wrongNet').hidden = !me || ok;
-  $('connectCard').hidden = !!me && ok;
-  $('appUi').hidden = !me || !ok;
+  S.okNet = ok;
+  syncGate();
   if (me && ok) await refreshAll();
 }
 
@@ -649,8 +727,8 @@ $('vpGo').onclick = async () => {
 // ---------- Ahorro ----------
 function renderSavings() {
   $('aMine').replaceChildren(fmt(S.saved, 18, 2) + ' ', Object.assign(document.createElement('small'), { textContent: 'COPe' }));
-  $('aShares').textContent = fmt(S.scopeShares, 24, 4) + ' sCOPe';
-  $('aPrice').textContent = fmt(P.scopePrice, 18, 6);
+  $('aShares').textContent = 'En COPe, con intereses incluidos';
+  $('aPrice').textContent = S.scopeTvl > 0n ? (Number(S.saved * 10000n / S.scopeTvl) / 100).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + '%' : '0%';
   $('aTvl').textContent = fmt(S.scopeTvl, 18, 0);
   $('aVest').textContent = fmt(S.unvested, 18, 2);
   const max = S.aAct === 'save' ? S.cope : S.saved;
@@ -753,6 +831,105 @@ async function approve(token, spender, need, sym) {
   return tx('Autorizar ' + sym + ' (paso 1 de 2)', token, ERC20, 'approve', [spender, need]);
 }
 
+// ---------- Préstamos de Imperio ----------
+const LOAN_SRC = [{ name: 'Imperio', addr: A.imperio }, { name: 'Estrella Real (anterior)', addr: '0x3B21796743B3154c1882eF918419de03F9A6cDbD' }];
+const KINDS = ['Ahorro y crédito', 'Bajo monto', 'Microcrédito', 'Empresarial', 'Factoring'];
+const STATUS = ['Activo', 'Mora', 'Pagado', 'Perdido'];
+const LABI = ['function loanCount() view returns (uint256)', 'function totalLost() view returns (uint256)',
+  'function loans(uint256) view returns (bytes32 ref, uint8 kind, uint8 status, uint256 principal, uint256 outstanding, uint256 interestPaid, uint16 rateBps, uint32 start, uint32 termDays)'];
+let LOANS = [], LOST = 0n, lFilter = 'vigentes', lLoaded = 0;
+const fdate = (t) => new Date(t * 1000).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+const refStr = (b) => { try { return ethers.decodeBytes32String(b) || b.slice(0, 10); } catch (_) { return b.slice(0, 10) + '…'; } };
+async function loadLoans(force) {
+  if (!force && Date.now() - lLoaded < 30000) return;
+  lLoaded = Date.now();
+  try {
+    const out = []; let lost = 0n;
+    for (const src of LOAN_SRC) {
+      const c = C(src.addr, LABI);
+      const n = Number(await c.loanCount());
+      lost += await c.totalLost().catch(() => 0n);
+      const rows = await Promise.all(Array.from({ length: n }, (_, i) => c.loans(i)));
+      rows.forEach((l, i) => out.push({ src: src.name, id: i, ref: refStr(l.ref), kind: Number(l.kind), status: Number(l.status), principal: l.principal, outstanding: l.outstanding, interest: l.interestPaid, rate: Number(l.rateBps), start: Number(l.start), term: Number(l.termDays) }));
+    }
+    LOANS = out.sort((a, b) => b.start - a.start); LOST = lost;
+    renderLoans();
+    $('lAt').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-CO');
+  } catch (e) { lLoaded = 0; toast('No se pudieron leer los préstamos.', 'err'); }
+}
+function renderLoans() {
+  const vig = LOANS.filter((l) => l.status <= 1), paid = LOANS.filter((l) => l.status === 2), late = LOANS.filter((l) => l.status === 1);
+  const sum = (xs, k) => xs.reduce((a, l) => a + l[k], 0n);
+  $('kOut').textContent = fmt(sum(vig, 'outstanding'));
+  $('kAct').textContent = vig.length; $('kActN').textContent = (vig.length - late.length) + ' al día';
+  $('kLate').textContent = late.length; $('kLateN').textContent = late.length ? fmt(sum(late, 'outstanding')) + ' COPe pendientes' : 'Ninguno';
+  $('kPaid').textContent = paid.length; $('kPaidN').textContent = fmt(sum(paid, 'principal')) + ' COPe devueltos';
+  $('kInt').textContent = fmt(sum(LOANS, 'interest'));
+  $('kLost').textContent = LOST > 0n ? fmt(LOST) + ' COPe castigados' : 'Sin pérdidas castigadas';
+  $('cV').textContent = vig.length; $('cP').textContent = paid.length; $('cT').textContent = LOANS.length;
+  const total = sum(LOANS, 'principal');
+  const back = LOANS.filter((l) => l.status !== 3).reduce((a, l) => a + l.principal - l.outstanding, 0n);
+  const parts = [['Devuelto', back, 'var(--ok)'], ['Vigente al día', sum(LOANS.filter((l) => l.status === 0), 'outstanding'), '#2F6FDB'], ['En mora', sum(late, 'outstanding'), 'var(--warn)'], ['Perdido', LOST, 'var(--bad)']];
+  $('mix').replaceChildren(); $('mixLeg').replaceChildren();
+  for (const [name, v, c] of parts) {
+    if (total > 0n && v > 0n) { const i = document.createElement('i'); i.style.width = (Number(v * 10000n / total) / 100) + '%'; i.style.background = c; i.style.borderRadius = '0'; $('mix').append(i); }
+    const sp = document.createElement('span'); sp.style.setProperty('--c', c); sp.textContent = name + ' ' + fmt(v < 0n ? 0n : v) + ' COPe'; $('mixLeg').append(sp);
+  }
+  loanTable();
+}
+function loanTable() {
+  const rows = LOANS.filter((l) => lFilter === 'todos' || (lFilter === 'vigentes' ? l.status <= 1 : l.status === 2));
+  const tb = $('lTbl').tBodies[0]; tb.replaceChildren();
+  if (!rows.length) {
+    const td = tb.insertRow().insertCell(); td.colSpan = 8; td.style.cssText = 'text-align:center;color:var(--mute);padding:28px';
+    td.textContent = { vigentes: 'No hay préstamos vigentes en este momento.', pagados: 'Todavía no hay préstamos pagados.', todos: 'Todavía no hay préstamos registrados.' }[lFilter];
+    return;
+  }
+  const now = Date.now() / 1000;
+  for (const l of rows) {
+    const tr = tb.insertRow();
+    const a = tr.insertCell(); a.className = 'l';
+    a.append(Object.assign(document.createElement('span'), { className: 'code', textContent: l.ref }), Object.assign(document.createElement('span'), { className: 'sub2', textContent: KINDS[l.kind] + (l.src === 'Imperio' ? '' : ' · ' + l.src) }));
+    const st = tr.insertCell(); st.className = 'l'; st.append(Object.assign(document.createElement('span'), { className: 'st ' + STATUS[l.status], textContent: STATUS[l.status] }));
+    const pr = tr.insertCell(); pr.className = 'hs'; pr.textContent = fmt(l.principal);
+    tr.insertCell().textContent = fmt(l.outstanding);
+    const it = tr.insertCell(); it.className = 'hm'; it.textContent = fmt(l.interest);
+    const rt = tr.insertCell(); rt.className = 'hm'; rt.textContent = (l.rate / 100).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + '%';
+    const due = l.start + l.term * 86400;
+    const d = tr.insertCell(); d.className = 'hm';
+    d.append(Object.assign(document.createElement('span'), { textContent: fdate(due), className: l.status <= 1 && due < now ? 'late' : '' }), Object.assign(document.createElement('span'), { className: 'sub2', textContent: 'desde ' + fdate(l.start) }));
+    const g = tr.insertCell(); g.className = 'hs';
+    const pc = l.principal > 0n ? Number((l.principal - l.outstanding) * 1000n / l.principal) / 10 : 0;
+    const w = document.createElement('div'); w.className = 'prog';
+    const b = document.createElement('div'); b.className = 'bar'; const f = document.createElement('i'); f.style.width = pc + '%'; f.style.background = l.status === 3 ? 'var(--bad)' : l.status === 1 ? 'var(--warn)' : 'var(--ok)'; b.append(f);
+    w.append(b, Object.assign(document.createElement('small'), { textContent: pc.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% pagado' }));
+    g.append(w);
+  }
+}
+document.querySelectorAll('#lFilter button').forEach((b) => { b.type = 'button'; b.onclick = () => { lFilter = b.dataset.f; document.querySelectorAll('#lFilter button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); loanTable(); }; });
+document.querySelectorAll('[data-go]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); show(a.dataset.go); }; });
+
+// ---------- COPe ----------
+const CONTRACTS = [['COPe (token)', A.cope], ['Sanse Hub', A.hub], ['Oráculo COP/USD', A.oracle], ['sCOPe (ahorro)', A.scope], ['Imperio + VIPS', A.imperio], ...VAULTS.filter((v) => !v.legacy).map((v) => ['Bóveda ' + v.name, v.vault])];
+let cLoaded = 0;
+async function loadCope() {
+  if (Date.now() - cLoaded < 30000) return; cLoaded = Date.now();
+  const tb = $('cContracts'); if (!tb.rows.length) for (const [n, a] of CONTRACTS) { const r = tb.insertRow(); r.insertCell().textContent = n; const l = document.createElement('a'); l.href = EXPLORER + '/address/' + a; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a; r.insertCell().append(l); }
+  try {
+    const [supply, surplus, [trm, at]] = await Promise.all([C(A.cope, ERC20).totalSupply(), C(A.hub, ABI.hub).surplus(), C(A.oracle, ABI.oracle).copPerUsd()]);
+    $('cSupply').textContent = fmt(supply); $('cSurplus').textContent = fmt(surplus);
+    $('cTrm').textContent = '$' + fmt(trm, 8, 2); $('cTrmAt').textContent = 'Actualizada ' + new Date(Number(at) * 1000).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    let tvl = 0n;
+    for (const v of VAULTS) {
+      const t = C(v.token, ERC20), bal = v.aave ? await C(v.vault, ['function totalAssets() view returns (uint256)']).totalAssets().catch(() => 0n) : await t.balanceOf(v.vault).catch(() => 0n);
+      let price = null;
+      if (v.kind === 'v2') price = trm * 10n ** 10n; else price = await C(v.vault, VAULT).priceCop().catch(() => null);
+      if (price) tvl += bal * price / 10n ** BigInt(v.dec);
+    }
+    $('cTvl').textContent = '$' + fmt(tvl);
+  } catch (e) { cLoaded = 0; }
+}
+
 // ---------- Eventos ----------
 $('walletBtn').onclick = () => { if (!me) connect(); else navigator.clipboard && navigator.clipboard.writeText(me).then(() => toast('Dirección copiada', 'ok')); };
 $('connectBig').onclick = connect;
@@ -774,6 +951,7 @@ if (window.ethereum) {
   refreshAccount().catch(() => {});
 } else $('noWallet').hidden = false;
 setInterval(() => { if (me && !busy) refreshAll(); }, 45000);
+show(['resumen', 'bovedas', 'ahorro', 'vips', 'prestamos', 'cope'].includes(startView) ? startView : 'resumen');
 })();
 </script>
 </body>
