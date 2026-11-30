@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamos de Imperio | Sanse</title>
+<meta name="description" content="Cartera de préstamos de Imperio en tiempo real: préstamos vigentes, pagados y en mora, leídos directo de la blockchain.">
+<meta property="og:title" content="Préstamos de Imperio | Sanse">
+<meta property="og:image" content="https://sansecapital.com/favicon-256.png">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F3;--card:#fff;--line:#E8E8E3;--ink:#0B0B0C;--ink2:#3C3C40;--mute:#6B6B70;--soft:#F1F1EC;--gold:#C9A84C;--ok:#1F9D63;--okbg:#E7F6EE;--warn:#B7801A;--warnbg:#FBF3E1;--bad:#D9472B;--badbg:#FCEAE5;--blue:#2F6FDB;--bluebg:#E8F0FD}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+[hidden]{display:none!important}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,246,243,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .ic{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.brand .ic img{height:18px}
+.brand b{font-family:'Inter Tight',sans-serif;font-size:18px;letter-spacing:-0.02em}
+.brand span{font-size:12px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+.links{display:flex;gap:2px;margin-left:12px}
+.links a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink2);text-decoration:none}
+.links a:hover{background:#ECECE7}
+.links a[aria-current="page"]{background:var(--ink);color:#fff}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border-radius:12px;font-weight:600;font-size:13.5px;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;font-family:inherit}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#2A2A2E}
+main{max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+h1{font-family:'Inter Tight',sans-serif;font-size:34px;letter-spacing:-0.03em;margin:0;font-weight:600}
+.lead{color:var(--mute);margin:6px 0 22px;max-width:720px}
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.k{font-size:12.5px;color:var(--mute)}
+.v{font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.025em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n{font-size:12.5px;color:var(--mute);margin-top:2px}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:10px;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mute)}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
+.seg{display:inline-grid;grid-auto-flow:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit}
+.seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.seg button span{opacity:.6;margin-left:4px;font-weight:500}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:0 12px 10px;white-space:nowrap}
+td{padding:14px 12px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:2px}
+th:last-child,td:last-child{padding-right:2px}
+td.l,th.l{text-align:left}
+td:first-child{white-space:normal}
+.code{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500}
+.sub{display:block;font-size:12px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.Activo{background:var(--bluebg);color:var(--blue)}.pill.Mora{background:var(--warnbg);color:var(--warn)}.pill.Pagado{background:var(--okbg);color:var(--ok)}.pill.Perdido{background:var(--badbg);color:var(--bad)}
+.prog{width:110px;display:inline-block;vertical-align:middle}
+.prog .bar{margin:0}
+.prog small{display:block;font-size:11.5px;color:var(--mute);text-align:right;margin-top:3px}
+.late{color:var(--bad);font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:36px 12px}
+.sk{display:inline-block;width:70px;height:1em;border-radius:6px;background:linear-gradient(90deg,#EEE 25%,#F6F6F6 50%,#EEE 75%);background-size:200% 100%;animation:sk 1.2s infinite;vertical-align:middle}
+@keyframes sk{to{background-position:-200% 0}}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+.note a{color:var(--ink)}
+h2{font-family:'Inter Tight',sans-serif;font-size:19px;letter-spacing:-0.02em;margin:34px 0 4px;font-weight:600}
+.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:12px}
+@media (max-width:980px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.links,.brand span{display:none}.hm{display:none}}
+@media (max-width:560px){main{padding:22px 16px 60px}.top .in{padding:10px 16px}h1{font-size:26px}.v{font-size:22px}.hs{display:none}td,th{padding-left:6px;padding-right:6px}.prog{width:80px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="in">
+<a class="brand" href="index.html"><span class="ic"><img src="assets/logo-icon-white.png" alt=""></span><b>Sanse</b><span>Imperio</span></a>
+<nav class="links" aria-label="Principal">
+<a href="cope.html">COPe</a>
+<a href="prestamos.html" aria-current="page">Préstamos</a>
+<a href="index.html#transparencia">Transparencia</a>
+</nav>
+<div class="sp"></div>
+<a class="btn btn-dark" href="app.html#vips">Invertir en VIPS</a>
+</div>
+</header>
+
+<main>
+<h1>Préstamos de Imperio</h1>
+<p class="lead">Todos los préstamos de Sanse que respaldan a VIPS, leídos directo de la blockchain. Cada préstamo aparece con un código interno: nunca con nombres ni documentos. <span class="mono" id="at"></span></p>
+
+<div class="grid g5">
+<div class="card"><div class="k">Cartera vigente</div><div class="v" id="kOut"><i class="sk"></i></div><div class="n">COPe por cobrar</div></div>
+<div class="card"><div class="k">Préstamos vigentes</div><div class="v" id="kAct"><i class="sk"></i></div><div class="n" id="kActN">al día</div></div>
+<div class="card"><div class="k">En mora</div><div class="v" id="kLate"><i class="sk"></i></div><div class="n" id="kLateN">—</div></div>
+<div class="card"><div class="k">Pagados</div><div class="v" id="kPaid"><i class="sk"></i></div><div class="n" id="kPaidN">—</div></div>
+<div class="card"><div class="k">Intereses cobrados</div><div class="v" id="kInt"><i class="sk"></i></div><div class="n" id="kLost">—</div></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<div class="k">Composición de lo desembolsado</div>
+<div class="bar" id="mix" style="height:10px"></div>
+<div class="legend" id="mixLeg"></div>
+</div>
+
+<div class="toolbar">
+<div class="seg" role="tablist" id="filter">
+<button data-f="vigentes" aria-selected="true">Vigentes <span id="cV">0</span></button>
+<button data-f="pagados" aria-selected="false">Pagados <span id="cP">0</span></button>
+<button data-f="todos" aria-selected="false">Todos <span id="cT">0</span></button>
+</div>
+<span class="k" id="src"></span>
+</div>
+
+<div class="card">
+<div class="tw">
+<table id="tbl">
+<thead><tr><th class="l">Préstamo</th><th class="l">Estado</th><th class="hs">Desembolsado</th><th>Pendiente</th><th class="hm">Intereses pagados</th><th class="hm">Tasa E.A.</th><th class="hm">Vence</th><th class="hs">Avance</th></tr></thead>
+<tbody><tr><td colspan="8" class="empty">Cargando préstamos…</td></tr></tbody>
+</table>
+</div>
+</div>
+
+<p class="note">Estados: <b>Activo</b> = al día · <b>Mora</b> = con pagos atrasados · <b>Pagado</b> = capital devuelto completo · <b>Perdido</b> = castigado; la pérdida se reparte 70% Sanse y 30% VIPS. Las tasas respetan el tope de usura de cada modalidad. Contrato: <a class="mono" id="cLink" target="_blank" rel="noopener"></a></p>
+</main>
+
+<footer class="foot">Red de prueba Arbitrum Sepolia: los préstamos de esta página son de prueba. Nada aquí es una oferta de inversión. <a href="terminos.html">Términos</a></footer>
+
+<script src="assets/ethers-6.13.4.umd.min.js"></script>
+<script>
+(() => {
+'use strict';
+const { ethers } = window;
+const RPC = 'https://sepolia-rollup.arbitrum.io/rpc', EXPLORER = 'https://sepolia.arbiscan.io';
+const SOURCES = [
+  { name: 'Imperio', addr: '0x977C4D92f9BA63320ceE1C5A212C671bd094e4A2' },
+  { name: 'Estrella Real (anterior)', addr: '0x3B21796743B3154c1882eF918419de03F9A6cDbD' }
+];
+const KINDS = ['Ahorro y crédito', 'Bajo monto', 'Microcrédito', 'Empresarial', 'Factoring'];
+const STATUS = ['Activo', 'Mora', 'Pagado', 'Perdido'];
+const ABI = ['function loanCount() view returns (uint256)', 'function totalLost() view returns (uint256)',
+  'function loans(uint256) view returns (bytes32 ref, uint8 kind, uint8 status, uint256 principal, uint256 outstanding, uint256 interestPaid, uint16 rateBps, uint32 start, uint32 termDays)'];
+const ro = new ethers.JsonRpcProvider(RPC, 421614, { staticNetwork: true });
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 0) => Number(ethers.formatEther(v)).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fdate = (s) => new Date(s * 1000).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+const ref = (b) => { try { return ethers.decodeBytes32String(b) || b.slice(0, 10); } catch (_) { return b.slice(0, 10) + '…'; } };
+
+let ALL = [], filter = 'vigentes';
+
+async function load() {
+  const out = []; let lost = 0n;
+  for (const s of SOURCES) {
+    const c = new ethers.Contract(s.addr, ABI, ro);
+    const n = Number(await c.loanCount());
+    lost += await c.totalLost().catch(() => 0n);
+    const rows = await Promise.all(Array.from({ length: n }, (_, i) => c.loans(i)));
+    rows.forEach((l, i) => out.push({ src: s.name, id: i, ref: ref(l.ref), kind: Number(l.kind), status: Number(l.status), principal: l.principal, outstanding: l.outstanding, interest: l.interestPaid, rate: Number(l.rateBps), start: Number(l.start), term: Number(l.termDays) }));
+  }
+  ALL = out.sort((a, b) => b.start - a.start);
+  render(lost);
+  $('at').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-CO');
+}
+
+function render(lost) {
+  const vig = ALL.filter((l) => l.status <= 1), paid = ALL.filter((l) => l.status === 2), late = ALL.filter((l) => l.status === 1);
+  const sum = (xs, k) => xs.reduce((a, l) => a + l[k], 0n);
+  $('kOut').textContent = fmt(sum(vig, 'outstanding'));
+  $('kAct').textContent = vig.length; $('kActN').textContent = (vig.length - late.length) + ' al día';
+  $('kLate').textContent = late.length; $('kLateN').textContent = late.length ? fmt(sum(late, 'outstanding')) + ' COPe pendientes' : 'Ninguno';
+  $('kPaid').textContent = paid.length; $('kPaidN').textContent = fmt(sum(paid, 'principal')) + ' COPe devueltos';
+  $('kInt').textContent = fmt(sum(ALL, 'interest'));
+  $('kLost').textContent = lost > 0n ? fmt(lost) + ' COPe castigados' : 'Sin pérdidas castigadas';
+  $('cV').textContent = vig.length; $('cP').textContent = paid.length; $('cT').textContent = ALL.length;
+
+  // composición por estado (sobre lo desembolsado)
+  const total = sum(ALL, 'principal'), returned = sum(ALL, 'principal') - sum(ALL, 'outstanding');
+  const parts = [['Devuelto', returned, 'var(--ok)'], ['Vigente al día', sum(ALL.filter((l) => l.status === 0), 'outstanding'), 'var(--blue)'], ['En mora', sum(late, 'outstanding'), 'var(--warn)'], ['Perdido', sum(ALL.filter((l) => l.status === 3), 'principal'), 'var(--bad)']];
+  $('mix').replaceChildren(); $('mixLeg').replaceChildren();
+  for (const [name, v, c] of parts) {
+    if (total > 0n && v > 0n) { const i = document.createElement('i'); i.style.width = (Number(v * 10000n / total) / 100) + '%'; i.style.background = c; $('mix').append(i); }
+    const s = document.createElement('span'); s.style.setProperty('--c', c); s.textContent = name + ' ' + fmt(v) + ' COPe'; $('mixLeg').append(s);
+  }
+  table();
+}
+
+function table() {
+  const rows = ALL.filter((l) => filter === 'todos' || (filter === 'vigentes' ? l.status <= 1 : l.status === 2));
+  const tb = $('tbl').tBodies[0]; tb.replaceChildren();
+  if (!rows.length) {
+    const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'empty';
+    td.textContent = { vigentes: 'No hay préstamos vigentes en este momento.', pagados: 'Todavía no hay préstamos pagados.', todos: 'Todavía no hay préstamos registrados.' }[filter];
+    return;
+  }
+  const now = Date.now() / 1000;
+  for (const l of rows) {
+    const tr = tb.insertRow();
+    const a = tr.insertCell(); a.className = 'l';
+    a.append(Object.assign(document.createElement('span'), { className: 'code', textContent: l.ref }), Object.assign(document.createElement('span'), { className: 'sub', textContent: KINDS[l.kind] + (l.src.startsWith('Imperio') ? '' : ' · ' + l.src) }));
+    const s = tr.insertCell(); s.className = 'l';
+    s.append(Object.assign(document.createElement('span'), { className: 'pill ' + STATUS[l.status], textContent: STATUS[l.status] }));
+    const pr = tr.insertCell(); pr.className = 'hs'; pr.textContent = fmt(l.principal);
+    tr.insertCell().textContent = fmt(l.outstanding);
+    const i = tr.insertCell(); i.className = 'hm'; i.textContent = fmt(l.interest);
+    const r = tr.insertCell(); r.className = 'hm'; r.textContent = (l.rate / 100).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + '%';
+    const due = l.start + l.term * 86400;
+    const d = tr.insertCell(); d.className = 'hm';
+    d.append(Object.assign(document.createElement('span'), { textContent: fdate(due), className: l.status <= 1 && due < now ? 'late' : '' }), Object.assign(document.createElement('span'), { className: 'sub', textContent: 'desde ' + fdate(l.start) }));
+    const g = tr.insertCell(); g.className = 'hs';
+    const paidPct = l.principal > 0n ? Number((l.principal - l.outstanding) * 1000n / l.principal) / 10 : 0;
+    const w = document.createElement('div'); w.className = 'prog';
+    const b = document.createElement('div'); b.className = 'bar'; const f = document.createElement('i'); f.style.width = paidPct + '%'; f.style.background = l.status === 3 ? 'var(--bad)' : l.status === 1 ? 'var(--warn)' : 'var(--ok)'; b.append(f);
+    w.append(b, Object.assign(document.createElement('small'), { textContent: paidPct.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% pagado' }));
+    g.append(w);
+  }
+}
+
+document.querySelectorAll('#filter button').forEach((b) => {
+  b.type = 'button';
+  b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('#filter button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); table(); };
+});
+$('cLink').href = EXPLORER + '/address/' + SOURCES[0].addr; $('cLink').textContent = SOURCES[0].addr.slice(0, 10) + '…' + SOURCES[0].addr.slice(-6);
+$('src').textContent = 'Fuente: contrato Imperio en Arbitrum Sepolia';
+load().catch(() => { const td = $('tbl').tBodies[0].rows[0].cells[0]; td.textContent = 'No se pudo leer la blockchain. Intenta recargar.'; });
+setInterval(() => load().catch(() => {}), 60000);
+})();
+</script>
+</body>
+</html>
